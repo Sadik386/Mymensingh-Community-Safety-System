@@ -26,6 +26,8 @@ const ReportForm = () => {
             .catch(err => console.error('Failed to fetch locations:', err));
     }, []);
 
+    const [submitted, setSubmitted] = useState(false);
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         setLoading(true);
@@ -35,7 +37,10 @@ const ReportForm = () => {
                 ...formData,
                 user: user ? user.uid : 'anonymous-user'
             });
-            navigate('/');
+            setSubmitted(true);
+            setTimeout(() => {
+                navigate('/feed');
+            }, 2000);
         } catch (err) {
             console.error(err);
             alert('Failed to submit report. Please check if the server is running.');
@@ -43,6 +48,19 @@ const ReportForm = () => {
             setLoading(false);
         }
     };
+
+    if (submitted) {
+        return (
+            <div className="max-w-2xl mx-auto py-20 text-center">
+                <div className="inline-flex items-center justify-center p-8 bg-green-500/10 rounded-full mb-8 ring-1 ring-green-500/50 shadow-[0_0_30px_rgba(34,197,94,0.3)]">
+                    <Send className="w-16 h-16 text-green-500" />
+                </div>
+                <h2 className="text-4xl font-black mb-4 text-white uppercase italic">Report Submitted</h2>
+                <p className="text-slate-400 text-lg mb-8">Thank you for helping keep the community safe.</p>
+                <p className="text-sm text-slate-500 font-mono animate-pulse">Redirecting to feed...</p>
+            </div>
+        );
+    }
 
     return (
         <div className="max-w-2xl mx-auto py-8">

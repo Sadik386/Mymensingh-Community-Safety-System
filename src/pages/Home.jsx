@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { Clock, MapPin, TrendingUp, AlertCircle, ShieldAlert, Zap } from 'lucide-react';
 
@@ -55,11 +56,18 @@ const Home = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
             {/* Feed Column */}
             <div className="lg:col-span-2 space-y-8">
-                <div className="flex items-center gap-4 mb-4">
-                    <div className="meta-icon-container bg-cyan-500/10 border-cyan-500/20">
-                        <Clock className="w-5 h-5 text-cyan-400 glow-cyan animate-pulse-slow" />
+                <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center gap-4">
+                        <div className="meta-icon-container bg-cyan-500/10 border-cyan-500/20">
+                            <Clock className="w-5 h-5 text-cyan-400 glow-cyan animate-pulse-slow" />
+                        </div>
+                        <h2 className="text-3xl font-black m-0 italic tracking-tighter uppercase underline decoration-cyan-500/30 underline-offset-8">Live Feed</h2>
                     </div>
-                    <h2 className="text-3xl font-black m-0 italic tracking-tighter uppercase underline decoration-cyan-500/30 underline-offset-8">Live Feed</h2>
+                    {user && user.role === 'admin' && (
+                        <span className="px-3 py-1.5 rounded-lg bg-red-500/10 border border-red-500/30 text-[10px] font-black uppercase tracking-widest text-red-400">
+                            Admin Mode
+                        </span>
+                    )}
                 </div>
 
                 {reports.length === 0 ? (
@@ -116,17 +124,19 @@ const Home = () => {
                                         {report.isAnonymous ? 'ANON_LOG' : 'VERIFIED_USER'}
                                     </span>
                                 </div>
-                                <button className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-cyan-400/60 hover:text-cyan-400 transition-all hover:gap-3">
-                                    Analyze Details
-                                </button>
-                                {user && user.role === 'admin' && (
-                                    <button
-                                        onClick={() => handleDelete(report._id)}
-                                        className="text-[10px] font-black uppercase tracking-widest text-red-500/60 hover:text-red-500 transition-colors ml-4"
-                                    >
-                                        Delete
+                                <div className="flex items-center gap-4">
+                                    <button className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-cyan-400/60 hover:text-cyan-400 transition-all hover:gap-3">
+                                        Analyze Details
                                     </button>
-                                )}
+                                    {user && user.role === 'admin' && (
+                                        <button
+                                            onClick={(e) => { e.stopPropagation(); handleDelete(report._id); }}
+                                            className="px-3 py-1.5 rounded-lg bg-red-500/10 border border-red-500/30 text-[10px] font-black uppercase tracking-widest text-red-400 hover:bg-red-500/20 hover:text-red-300 transition-all"
+                                        >
+                                            Delete
+                                        </button>
+                                    )}
+                                </div>
                             </div>
                         </div>
                     ))
@@ -144,7 +154,7 @@ const Home = () => {
 
                 <div className="space-y-4">
                     {locations.map(loc => (
-                        <div key={loc._id} className="glass-card hover:bg-white/5 p-5 flex items-center justify-between group transition-all">
+                        <Link to={`/locations/${loc._id}`} key={loc._id} className="glass-card hover:bg-white/5 p-5 flex items-center justify-between group transition-all cursor-pointer block">
                             <div className="flex items-center gap-4">
                                 <div className={`w-1 h-8 rounded-full ${loc.safetyStatus === 'danger' ? 'bg-red-500 glow-red' :
                                     loc.safetyStatus === 'caution' ? 'bg-orange-500 glow-orange' :
@@ -167,7 +177,7 @@ const Home = () => {
                                     {loc.safetyStatus}
                                 </div>
                             </div>
-                        </div>
+                        </Link>
                     ))}
                 </div>
 

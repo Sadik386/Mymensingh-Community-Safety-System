@@ -5,7 +5,14 @@ export default {
         "./src/**/*.{js,ts,jsx,tsx}",
     ],
     theme: {
-        extend: {},
+        extend: {
+            colors: {
+                'safety-safe': '#22c55e',
+                'safety-caution': '#eab308',
+                'safety-danger': '#ef4444',
+                'neutral-surface': '#f8fafc'
+            }
+        },
     },
     plugins: [],
 }

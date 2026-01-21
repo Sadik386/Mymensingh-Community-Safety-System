@@ -34,7 +34,7 @@ const Login = () => {
             localStorage.setItem('user', JSON.stringify(res.data.data));
             console.log('Logged in:', res.data.data);
 
-            if (res.data.data.role === 'moderator') {
+            if (res.data.data.role === 'moderator' || res.data.data.role === 'admin') {
                 navigate('/moderation');
             } else {
                 navigate('/dashboard');
@@ -98,6 +98,7 @@ const Login = () => {
                             >
                                 <option value="user" className="bg-slate-900">Citizen</option>
                                 <option value="moderator" className="bg-slate-900">Moderator</option>
+                                <option value="admin" className="bg-slate-900">Admin</option>
                             </select>
                         </div>
                     </div>
