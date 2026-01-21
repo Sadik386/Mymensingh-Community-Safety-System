@@ -18,8 +18,8 @@ const Home = () => {
         const fetchData = async () => {
             try {
                 const [reportsRes, locationsRes] = await Promise.all([
-                    axios.get('http://localhost:5000/api/reports'),
-                    axios.get('http://localhost:5000/api/locations')
+                    axios.get(`${import.meta.env.VITE_API_URL}/reports`),
+                    axios.get(`${import.meta.env.VITE_API_URL}/locations`)
                 ]);
                 setReports(reportsRes.data.data);
                 setLocations(locationsRes.data.data);
@@ -35,7 +35,7 @@ const Home = () => {
     const handleDelete = async (id) => {
         if (!window.confirm('Are you sure you want to delete this report?')) return;
         try {
-            await axios.delete(`http://localhost:5000/api/reports/${id}`);
+            await axios.delete(`${import.meta.env.VITE_API_URL}/reports/${id}`);
             setReports(reports.filter(r => r._id !== id));
         } catch (err) {
             console.error('Error deleting report:', err);

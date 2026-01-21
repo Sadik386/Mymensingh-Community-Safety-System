@@ -29,7 +29,7 @@ const Login = () => {
             // Let's stick to the backend default 'user' but since the USER asked for different dashboards,
             // I will modify the backend controller to accept 'role' for this MVP phase to make it easy to test.
 
-            const res = await axios.post('http://localhost:5000/api/users/login', { ...payload, uid: email }); // Use email as UID for consistency in MVP re-logins
+            const res = await axios.post(`${import.meta.env.VITE_API_URL}/users/login`, { ...payload, uid: email }); // Use email as UID for consistency in MVP re-logins
 
             localStorage.setItem('user', JSON.stringify(res.data.data));
             console.log('Logged in:', res.data.data);

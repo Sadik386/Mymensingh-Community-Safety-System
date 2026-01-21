@@ -21,7 +21,7 @@ const UserDashboard = () => {
         // Since we didn't add a specific /api/reports/my endpoint, we will assume
         // we can filter the getReports response or just show recent public reports for now.
         // Actually, let's fetch all and filter by UID if possible visually.
-        axios.get('http://localhost:5000/api/reports')
+        axios.get(`${import.meta.env.VITE_API_URL}/reports`)
             .then(res => {
                 const myRep = res.data.data.filter(r => r.user === storedUser.uid);
                 setMyReports(myRep);

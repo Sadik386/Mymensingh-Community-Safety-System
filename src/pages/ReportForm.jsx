@@ -16,7 +16,7 @@ const ReportForm = () => {
     const [loading, setLoading] = useState(false);
 
     useEffect(() => {
-        axios.get('http://localhost:5000/api/locations')
+        axios.get(`${import.meta.env.VITE_API_URL}/locations`)
             .then(res => {
                 setLocations(res.data.data);
                 if (res.data.data.length > 0) {
@@ -33,7 +33,7 @@ const ReportForm = () => {
         setLoading(true);
         try {
             const user = JSON.parse(localStorage.getItem('user'));
-            await axios.post('http://localhost:5000/api/reports', {
+            await axios.post(`${import.meta.env.VITE_API_URL}/reports`, {
                 ...formData,
                 user: user ? user.uid : 'anonymous-user'
             });

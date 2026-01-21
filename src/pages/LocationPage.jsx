@@ -13,8 +13,8 @@ const LocationPage = () => {
         const fetchData = async () => {
             try {
                 const [locationRes, reportsRes] = await Promise.all([
-                    axios.get(`http://localhost:5000/api/locations/${id}`),
-                    axios.get(`http://localhost:5000/api/reports?area=${id}`)
+                    axios.get(`${import.meta.env.VITE_API_URL}/locations/${id}`),
+                    axios.get(`${import.meta.env.VITE_API_URL}/reports?area=${id}`)
                 ]);
                 setLocation(locationRes.data.data);
                 setReports(reportsRes.data.data);
