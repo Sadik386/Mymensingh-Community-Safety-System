@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import { User, Shield, AlertTriangle, LogOut } from 'lucide-react';
+import API_URL from '../config';
 
 const UserDashboard = () => {
     const navigate = useNavigate();
@@ -21,7 +22,7 @@ const UserDashboard = () => {
         // Since we didn't add a specific /api/reports/my endpoint, we will assume
         // we can filter the getReports response or just show recent public reports for now.
         // Actually, let's fetch all and filter by UID if possible visually.
-        axios.get(`${import.meta.env.VITE_API_URL}/reports`)
+        axios.get(`${API_URL}/reports`)
             .then(res => {
                 const myRep = res.data.data.filter(r => r.user === storedUser.uid);
                 setMyReports(myRep);
@@ -71,8 +72,8 @@ const UserDashboard = () => {
                             <div>
                                 <div className="flex items-center gap-3 mb-2">
                                     <span className={`text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded border ${report.status === 'verified' ? 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10' :
-                                            report.status === 'rejected' ? 'border-red-500/30 text-red-400 bg-red-500/10' :
-                                                'border-yellow-500/30 text-yellow-400 bg-yellow-500/10'
+                                        report.status === 'rejected' ? 'border-red-500/30 text-red-400 bg-red-500/10' :
+                                            'border-yellow-500/30 text-yellow-400 bg-yellow-500/10'
                                         }`}>
                                         {report.status}
                                     </span>

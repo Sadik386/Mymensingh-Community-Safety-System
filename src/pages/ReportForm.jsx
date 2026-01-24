@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import { Send, AlertTriangle, Info, MapPin } from 'lucide-react';
+import API_URL from '../config';
 
 const ReportForm = () => {
     const navigate = useNavigate();
@@ -16,7 +17,7 @@ const ReportForm = () => {
     const [loading, setLoading] = useState(false);
 
     useEffect(() => {
-        axios.get(`${import.meta.env.VITE_API_URL}/locations`)
+        axios.get(`${API_URL}/locations`)
             .then(res => {
                 setLocations(res.data.data);
                 if (res.data.data.length > 0) {
@@ -33,7 +34,7 @@ const ReportForm = () => {
         setLoading(true);
         try {
             const user = JSON.parse(localStorage.getItem('user'));
-            await axios.post(`${import.meta.env.VITE_API_URL}/reports`, {
+            await axios.post(`${API_URL}/reports`, {
                 ...formData,
                 user: user ? user.uid : 'anonymous-user'
             });

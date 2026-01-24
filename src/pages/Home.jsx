@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { Clock, MapPin, TrendingUp, AlertCircle, ShieldAlert, Zap } from 'lucide-react';
+import API_URL from '../config';
 
 const Home = () => {
     const [reports, setReports] = useState([]);
@@ -18,8 +19,8 @@ const Home = () => {
         const fetchData = async () => {
             try {
                 const [reportsRes, locationsRes] = await Promise.all([
-                    axios.get(`${import.meta.env.VITE_API_URL}/reports`),
-                    axios.get(`${import.meta.env.VITE_API_URL}/locations`)
+                    axios.get(`${API_URL}/reports`),
+                    axios.get(`${API_URL}/locations`)
                 ]);
                 setReports(reportsRes.data.data);
                 setLocations(locationsRes.data.data);
@@ -35,7 +36,7 @@ const Home = () => {
     const handleDelete = async (id) => {
         if (!window.confirm('Are you sure you want to delete this report?')) return;
         try {
-            await axios.delete(`${import.meta.env.VITE_API_URL}/reports/${id}`);
+            await axios.delete(`${API_URL}/reports/${id}`);
             setReports(reports.filter(r => r._id !== id));
         } catch (err) {
             console.error('Error deleting report:', err);

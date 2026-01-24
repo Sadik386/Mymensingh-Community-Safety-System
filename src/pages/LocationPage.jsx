@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import axios from 'axios';
 import { MapPin, AlertTriangle, Shield, ChevronLeft, Clock, Zap } from 'lucide-react';
+import API_URL from '../config';
 
 const LocationPage = () => {
     const { id } = useParams();
@@ -13,8 +14,8 @@ const LocationPage = () => {
         const fetchData = async () => {
             try {
                 const [locationRes, reportsRes] = await Promise.all([
-                    axios.get(`${import.meta.env.VITE_API_URL}/locations/${id}`),
-                    axios.get(`${import.meta.env.VITE_API_URL}/reports?area=${id}`)
+                    axios.get(`${API_URL}/locations/${id}`),
+                    axios.get(`${API_URL}/reports?area=${id}`)
                 ]);
                 setLocation(locationRes.data.data);
                 setReports(reportsRes.data.data);
@@ -93,8 +94,8 @@ const LocationPage = () => {
                             </span>
                             <span className={`text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-lg border
                                 ${location.safetyStatus === 'danger' ? 'bg-red-500/10 text-red-400 border-red-500/30' :
-                                location.safetyStatus === 'caution' ? 'bg-orange-500/10 text-orange-400 border-orange-500/30' :
-                                'bg-green-500/10 text-green-400 border-green-500/30'}`}>
+                                    location.safetyStatus === 'caution' ? 'bg-orange-500/10 text-orange-400 border-orange-500/30' :
+                                        'bg-green-500/10 text-green-400 border-green-500/30'}`}>
                                 {location.safetyStatus}
                             </span>
                         </div>
@@ -151,11 +152,11 @@ const LocationPage = () => {
                                     <div className="flex flex-col gap-2">
                                         <span className={`inline-flex items-center gap-2 px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest w-fit border
                                             ${report.severity === 3 ? 'bg-red-500/10 text-red-400 border-red-500/30' :
-                                            report.severity === 2 ? 'bg-orange-500/10 text-orange-400 border-orange-500/30' :
-                                            'bg-cyan-500/10 text-cyan-400 border-cyan-500/30'}`}>
+                                                report.severity === 2 ? 'bg-orange-500/10 text-orange-400 border-orange-500/30' :
+                                                    'bg-cyan-500/10 text-cyan-400 border-cyan-500/30'}`}>
                                             <div className={`w-1.5 h-1.5 rounded-full
                                                 ${report.severity === 3 ? 'bg-red-400' :
-                                                report.severity === 2 ? 'bg-orange-400' : 'bg-cyan-400'}`} />
+                                                    report.severity === 2 ? 'bg-orange-400' : 'bg-cyan-400'}`} />
                                             {report.type}
                                         </span>
                                     </div>

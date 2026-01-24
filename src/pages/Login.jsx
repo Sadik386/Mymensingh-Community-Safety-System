@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Shield, Mail, User as UserIcon, ArrowRight } from 'lucide-react';
 import axios from 'axios';
+import API_URL from '../config';
 
 const Login = () => {
     const navigate = useNavigate();
@@ -29,7 +30,7 @@ const Login = () => {
             // Let's stick to the backend default 'user' but since the USER asked for different dashboards,
             // I will modify the backend controller to accept 'role' for this MVP phase to make it easy to test.
 
-            const res = await axios.post(`${import.meta.env.VITE_API_URL}/users/login`, { ...payload, uid: email }); // Use email as UID for consistency in MVP re-logins
+            const res = await axios.post(`${API_URL}/users/login`, { ...payload, uid: email }); // Use email as UID for consistency in MVP re-logins
 
             localStorage.setItem('user', JSON.stringify(res.data.data));
             console.log('Logged in:', res.data.data);

@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Shield, CheckCircle, XCircle, MapPin, AlertTriangle } from 'lucide-react';
-
-const API_BASE_URL = import.meta.env.VITE_API_URL;
+import API_URL from '../config';
 
 const ModerationDashboard = () => {
     const [reports, setReports] = useState([]);
@@ -16,7 +15,7 @@ const ModerationDashboard = () => {
     const fetchReports = async () => {
         setLoading(true);
         try {
-            const response = await axios.get(`${API_BASE_URL}/reports?status=${filter}`);
+            const response = await axios.get(`${API_URL}/reports?status=${filter}`);
             setReports(response.data.data);
         } catch (error) {
             console.error('Error fetching reports:', error);
@@ -27,7 +26,7 @@ const ModerationDashboard = () => {
 
     const handleUpdateStatus = async (reportId, newStatus) => {
         try {
-            await axios.patch(`${API_BASE_URL}/reports/${reportId}/status`, { status: newStatus });
+            await axios.patch(`${API_URL}/reports/${reportId}/status`, { status: newStatus });
             setReports(reports.filter(r => r._id !== reportId));
         } catch (error) {
             console.error('Error updating status:', error);
@@ -51,8 +50,8 @@ const ModerationDashboard = () => {
                             key={status}
                             onClick={() => setFilter(status)}
                             className={`px-4 py-2 rounded-lg text-xs font-black uppercase tracking-widest transition-all ${filter === status
-                                    ? 'bg-cyan-500 text-slate-900 shadow-lg'
-                                    : 'text-slate-400 hover:text-white hover:bg-white/5'
+                                ? 'bg-cyan-500 text-slate-900 shadow-lg'
+                                : 'text-slate-400 hover:text-white hover:bg-white/5'
                                 }`}
                         >
                             {status}
@@ -77,8 +76,8 @@ const ModerationDashboard = () => {
                             <div key={report._id} className="glass-card flex flex-col h-full group">
                                 <div className="flex justify-between items-start mb-4">
                                     <div className={`px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest border ${report.severity === 3 ? 'bg-red-500/10 text-red-400 border-red-500/20' :
-                                            report.severity === 2 ? 'bg-orange-500/10 text-orange-400 border-orange-500/20' :
-                                                'bg-cyan-500/10 text-cyan-400 border-cyan-500/20'
+                                        report.severity === 2 ? 'bg-orange-500/10 text-orange-400 border-orange-500/20' :
+                                            'bg-cyan-500/10 text-cyan-400 border-cyan-500/20'
                                         }`}>
                                         Level {report.severity}
                                     </div>
